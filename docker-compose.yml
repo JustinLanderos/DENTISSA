@@ -1,0 +1,13 @@
+# Base de datos local para desarrollo:  docker compose up -d
+# La API (appsettings.json) ya apunta a esta base: localhost:5432 / dentissa / postgres / postgres
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: dentissa
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports: ["5432:5432"]
+    volumes: [dentissa-data:/var/lib/postgresql/data]
+volumes:
+  dentissa-data:
