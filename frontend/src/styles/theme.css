@@ -252,3 +252,39 @@ button { font-family: inherit; }
 .d-switch input:checked { background: var(--ok); }
 .d-switch input:checked::after { transform: translateX(16px); }
 .d-avatar--sm { width: 32px; height: 32px; font-size: 12px; flex: none; }
+
+
+/* ===== AJUSTES RESPONSIVOS (móvil y tablet) ===== */
+img, svg, video { max-width: 100%; }
+
+@media (max-width: 900px) {
+  /* barra inferior: los 6 accesos caben sin cortarse */
+  .shell-nav { width: 100%; justify-content: space-between; overflow-x: visible; }
+  .shell-link { flex: 1 1 0; min-width: 0; padding: 8px 2px; font-size: 10.5px; }
+  .shell-content { padding-left: 16px; padding-right: 16px; }
+}
+
+@media (max-width: 640px) {
+  /* encabezados de página: título arriba, botón de acción debajo a todo el ancho */
+  .page-head { flex-direction: column; align-items: stretch; gap: 12px; margin-bottom: 18px; }
+  .page-head .d-btn, .page-head > button, .page-head > a { width: 100%; justify-content: center; }
+
+  /* tablas más compactas */
+  .d-table th, .d-table td { padding: 10px 12px; }
+
+  /* calendario semanal: encabezados más pequeños para que quepan 7 días */
+  .cal-corner, .cal-head { padding: 0; }
+  .cal-dia { font-size: 10px; letter-spacing: 0; }
+  .cal-head strong { font-size: 17px; width: 30px; height: 30px; }
+  .cal-head small { font-size: 10px; text-align: center; line-height: 1.1; }
+  .cal-hora span { right: 4px; font-size: 10.5px; }
+
+  /* pestañas y filtros con desplazamiento suave en lugar de romperse */
+  .d-tabs { -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .d-tabs::-webkit-scrollbar { display: none; }
+}
+
+@media (max-width: 380px) {
+  .shell-content { padding-left: 12px; padding-right: 12px; }
+  .shell-link span, .shell-link { font-size: 10px; }
+}
